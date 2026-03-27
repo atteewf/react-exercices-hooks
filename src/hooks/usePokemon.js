@@ -1,24 +1,38 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 const usePokemon = (pokemonName) => {
   const [resultat, setResultat] = useState("");
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  const cache = useRef({});
+
   useEffect(() => {
     let isCancelled = false;
+
     const timer = setTimeout(() => {
       if (!pokemonName) {
         setResultat("");
+        return;
+      }
+      if (cache.current[pokemonName]) {
+        console.log("cache hit!!!");
+        setResultat(cache.current[pokemonName]);
         return;
       }
 
       const url = `https://pokeapi.co/api/v2/pokemon/${pokemonName}/`;
       setLoading(true);
       fetch(url)
-        .then((results) => results.json())
+        .then((results) => {
+          if (!results.ok) {
+            throw new Error(`Pokemon not found: ${pokemonName}`);
+          }
+          return results.json();
+        })
         .then((data) => {
           if (!isCancelled) setResultat(data);
+          cache.current[pokemonName] = data;
           setError(false);
         })
         .catch((erreur) => {

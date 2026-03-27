@@ -38,8 +38,8 @@ function App() {
           <div>{pokemon.error ? "il y a une erreur" : ""}</div>
           <div>{pokemon.loading ? "Chargement..." : ""}</div>
 
-          <div>{pokemon?.resultat.name}</div>
-          <img src={pokemon?.resultat.sprites?.front_default} />
+          <div>{pokemon.resultat?.name}</div>
+          <img src={pokemon.resultat?.sprites?.front_default} />
         </div>
       </section>
       {/* <section>
